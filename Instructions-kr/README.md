@@ -146,9 +146,9 @@ git status --short
 
 ## GitHub Pages
 
-사용자의 게시 요청에 따라 루트 `index.md`의 실습 조회 범위를 `/Instructions-kr/Labs/`로 제한하고 사이트 제목과 목록 안내를 한국어로 표시합니다. 번역본과 사이트 설정은 `main`에 커밋·푸시하며, 기존 미추적 `.github` 파일은 커밋하지 않습니다.
+사용자의 게시 요청에 따라 루트 `index.md`의 실습 조회 범위를 `/Instructions-kr/Labs/`로 제한하고 사이트 제목과 목록 안내를 한국어로 표시했습니다. 번역본과 사이트 설정을 `main`에 커밋·푸시했으며, 기존 미추적 `.github` 파일은 커밋하지 않았습니다.
 
-게시 대상은 다음과 같습니다. Pages 소스는 기본 브랜치 `main`의 저장소 루트(`/`)이며 빌드 유형은 `legacy`입니다. 빌드 완료와 HTTP 검증 결과는 게시 후 기록합니다.
+2026-12-17에 GitHub CLI로 Pages를 생성하고 게시했습니다. Pages 소스는 기본 브랜치 `main`의 저장소 루트(`/`)이며 빌드 유형은 `legacy`, HTTPS는 활성화되어 있습니다.
 
 - 사이트: <https://hahaysh.github.io/AB-730-AI-business-professional-kr/>
 - 실습 URL 형식:
@@ -157,7 +157,22 @@ git status --short
 https://hahaysh.github.io/AB-730-AI-business-professional-kr/Instructions-kr/Labs/<lab>.html
 ```
 
-Pages 빌드가 `built`가 된 뒤 루트 페이지, 한국어 실습 4개, 복사한 PNG 2개와 CSV 다운로드를 확인합니다.
+### 최초 게시 검증 결과
+
+| 항목 | 결과 |
+|---|---|
+| 최초 게시 커밋 | `80081459abc3e913a3bcc64fdfd381344ec86277` |
+| Pages 빌드 | `built`, 오류 없음 |
+| 빌드 및 배포 실행 | [pages build and deployment](https://github.com/hahaysh/AB-730-AI-business-professional-kr/actions/runs/49997394498), 성공 |
+| 루트 페이지 | HTTP 200, 한국어 제목과 한국어 실습 링크 4개 확인, 영문 실습 링크 없음 |
+| 한국어 실습 1~4 | 각 페이지 HTTP 200, 한국어 제목과 본문 확인 |
+| 프롬프트 렌더링 | 영문·한국어 42쌍, `prompt` 블록 84개 확인 |
+| `Instructions-kr/Labs/Media/edge-copilot.png` | HTTP 200, 로컬 이미지와 바이트 동일 |
+| `Instructions-kr/Labs/Media/launch-exercise.png` | HTTP 200, 로컬 이미지와 바이트 동일 |
+| `Allfiles/quarterly-sales-data.csv` | 게시 사이트에서 HTTP 200, 줄바꿈 정규화 후 원본 데이터와 동일 |
+| 실습 3의 upstream CSV 링크 | HTTP 200, 줄바꿈 정규화 후 원본 데이터와 동일 |
+
+CSV는 Windows 작업 트리의 CRLF와 웹에서 제공하는 LF 차이만 정규화하여 비교했습니다. 다운로드 URL이나 데이터 값은 변경하지 않았습니다. 이 기록은 웹 게시 및 정적 콘텐츠 검증 결과이며, Microsoft 365 계정으로 실습을 직접 수행한 결과는 아닙니다.
 
 ## 알려진 원문 문제
 
