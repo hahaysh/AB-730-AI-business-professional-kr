@@ -1,5 +1,5 @@
 ---
-title: Exercise Instructions
+title: AB-730 한국어 실습
 permalink: index.html
 layout: home
 ---
@@ -10,7 +10,7 @@ Change the title above AND IN THE _config.yml FILE (so that the page header in t
 When you're ready for the labs to be live - make the repo public and enable GitHub Pages publishing from the main branch (in the repo Settings | Pages).
 -->
 
-This page lists exercises associated with Microsoft skilling content on [Microsoft Learn](https://learn.microsoft.com)
+[Microsoft Learn](https://learn.microsoft.com)의 AB-730: AI Business Professional 과정에 해당하는 한국어 실습입니다.
 
 <!-- You can edit the paragraph above to provide a more specific description and links to content on Learn.
 
@@ -23,13 +23,13 @@ If a more complex setup is required, create a separate markdown file with setup 
 
 <hr>
 
-{% assign labs = site.pages | where_exp:"page", "page.url contains '/Instructions/Labs'" %}
+{% assign labs = site.pages | where_exp:"page", "page.url contains '/Instructions-kr/Labs/'" %}
 {% for activity in labs  %}
 {% if activity.lab.title %}
 ### [{{ activity.lab.title }}]({{ site.github.url }}{{ activity.url }})
 
 
-{% if activity.lab.level %}**Level**: {{activity.lab.level}} \| {% endif %}{% if activity.lab.duration %}**Duration**: {{activity.lab.duration}}{% endif %}
+{% if activity.lab.level %}**수준**: {{activity.lab.level}} \| {% endif %}{% if activity.lab.duration %}**소요 시간**: {{activity.lab.duration}}분{% endif %}
 
 {% if activity.lab.description %}
 *{{activity.lab.description}}*
